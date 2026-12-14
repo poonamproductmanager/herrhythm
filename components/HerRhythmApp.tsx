@@ -250,6 +250,27 @@ function CycleStrip({
         <span>Day 1</span>
         <span>Day {cycleLength}</span>
       </div>
+      <ol className="legend">
+        {ranges.map((r) => {
+          const here = cycleDay >= r.startDay && cycleDay <= r.endDay;
+          return (
+            <li key={r.id}>
+              <button
+                className={`legend-row ${r.id === selected ? "on" : ""}`}
+                onClick={() => onSelect(r.id)}
+                aria-pressed={r.id === selected}
+              >
+                <span className="swatch" data-phase={r.id} aria-hidden="true" />
+                <span className="legend-name">{PHASES[r.id].name}</span>
+                {here && <span className="here">Today</span>}
+                <span className="legend-days">
+                  {r.startDay === r.endDay ? `Day ${r.startDay}` : `Days ${r.startDay}–${r.endDay}`}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
@@ -257,7 +278,7 @@ function CycleStrip({
 function Today({ data, onSettings, onLogNew }: { data: AppData; onSettings: () => void; onLogNew: () => void }) {
   const [today, setToday] = useState(todayISO());
   const [preview, setPreview] = useState<PhaseId | null>(null);
-  const [hormonesOpen, setHormonesOpen] = useState(false);
+  const [hormonesOpen, setHormonesOpen] = useState(true);
   const hormonesRef = useRef<HTMLDetailsElement>(null);
 
   // Keep "today" fresh if the app stays open past midnight or comes back from the background.
@@ -291,6 +312,15 @@ function Today({ data, onSettings, onLogNew }: { data: AppData; onSettings: () =
   const c = PHASES[phase];
   const range = status.ranges.find((r) => r.id === phase)!;
   const isPreview = preview !== null && preview !== status.phase;
+
+  // Where today sits within the current subphase, and what comes next.
+  const currentRange = status.ranges.find((r) => r.id === status.phase)!;
+  const currentIdx = status.ranges.indexOf(currentRange);
+  const nextRange = status.ranges[currentIdx + 1];
+  const nextName = nextRange ? PHASES[nextRange.id].name : "Your next period";
+  const daysToNext = currentRange.endDay - status.cycleDay + 1;
+  const dayInPhase = status.cycleDay - currentRange.startDay + 1;
+  const phaseLen = currentRange.endDay - currentRange.startDay + 1;
 
   function openHormones() {
     setHormonesOpen(true);
@@ -330,7 +360,7 @@ function Today({ data, onSettings, onLogNew }: { data: AppData; onSettings: () =
       )}
 
       <section className="hero">
-        <Weather phase={phase} size={210} />
+        <Weather phase={phase} size={150} />
         {!isPreview ? (
           <p className="daynum">
             Day <strong>{status.cycleDay}</strong> <span>of {status.cycleLength}</span>
@@ -344,12 +374,46 @@ function Today({ data, onSettings, onLogNew }: { data: AppData; onSettings: () =
         <p className="weather-label">
           {c.weather} &middot; {c.season}
         </p>
+        {!isPreview && (
+          <div className="phase-progress">
+            <p>
+              Day {dayInPhase} of {phaseLen} in {c.name.toLowerCase()} &middot;{" "}
+              <strong>
+                {nextName} in {daysToNext} {daysToNext === 1 ? "day" : "days"}
+              </strong>
+            </p>
+            <span className="pbar" aria-hidden="true">
+              <span style={{ width: `${(dayInPhase / phaseLen) * 100}%` }} />
+            </span>
+          </div>
+        )}
       </section>
 
       <button className="feel" onClick={openHormones} aria-controls="hormones">
         <span className="feel-text">{c.feel}</span>
         <span className="feel-more">Why might I feel this way? &rarr;</span>
       </button>
+
+      <section className="card cycle">
+        <h2>Your cycle</h2>
+        <CycleStrip
+          ranges={status.ranges}
+          cycleLength={status.cycleLength}
+          cycleDay={status.cycleDay}
+          selected={phase}
+          onSelect={(p) => setPreview(p === status.phase ? null : p)}
+        />
+        <p className="hint">Tap a phase to peek at it.</p>
+        <p className="next">
+          Next period expected around <strong>{formatDate(status.nextPeriodISO)}</strong>
+          {status.daysUntilNextPeriod > 0 && (
+            <>
+              {" "}
+              &middot; in {status.daysUntilNextPeriod} {status.daysUntilNextPeriod === 1 ? "day" : "days"}
+            </>
+          )}
+        </p>
+      </section>
 
       {c.reassurance && (
         <section className="card reassure">
@@ -394,26 +458,6 @@ function Today({ data, onSettings, onLogNew }: { data: AppData; onSettings: () =
         </p>
       </details>
 
-      <section className="card cycle">
-        <h2>Your cycle</h2>
-        <CycleStrip
-          ranges={status.ranges}
-          cycleLength={status.cycleLength}
-          cycleDay={status.cycleDay}
-          selected={phase}
-          onSelect={(p) => setPreview(p === status.phase ? null : p)}
-        />
-        <p className="hint">Tap a part of the cycle to peek at it.</p>
-        <p className="next">
-          Next period expected around <strong>{formatDate(status.nextPeriodISO)}</strong>
-          {status.daysUntilNextPeriod > 0 && (
-            <>
-              {" "}
-              &middot; in {status.daysUntilNextPeriod} {status.daysUntilNextPeriod === 1 ? "day" : "days"}
-            </>
-          )}
-        </p>
-      </section>
 
       <footer className="foot">
         <p>
