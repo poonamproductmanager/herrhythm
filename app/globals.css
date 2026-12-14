@@ -62,13 +62,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 /* Hero */
-.hero { text-align: center; padding: 0 0 6px; }
+.hero { padding: 0 0 4px; }
+.hero-row { display: flex; align-items: center; gap: 12px; }
+.hero-row .weather { margin: 0; flex: none; }
+.hero-text { text-align: left; min-width: 0; }
 .weather { display: block; margin: 0 auto; overflow: visible; }
-.daynum { margin: 6px 0 0; font-size: 0.95rem; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.85; }
-.daynum strong { font-family: var(--serif); font-size: 2.6rem; letter-spacing: 0; text-transform: none; vertical-align: -4px; margin: 0 2px; }
+.daynum { margin: 0; font-size: 0.95rem; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.85; }
+.daynum strong { font-family: var(--serif); font-size: 2rem; letter-spacing: 0; text-transform: none; vertical-align: -4px; margin: 0 2px; }
 .daynum span { text-transform: none; letter-spacing: 0; }
-.phase { font-family: var(--serif); font-size: 2rem; line-height: 1.15; margin: 2px 0 2px; font-weight: 600; }
-.weather-label { margin: 0; opacity: 0.85; }
+.phase { font-family: var(--serif); font-size: 1.6rem; line-height: 1.15; margin: 0 0 2px; font-weight: 600; }
+.weather-label { margin: 0; opacity: 0.85; font-size: 0.9rem; }
 
 /* The one-liner */
 .feel {
@@ -161,7 +164,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .legend-name { font-weight: 600; font-size: 0.92rem; white-space: nowrap; }
 .here { white-space: nowrap; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; background: var(--accent); color: #fff; padding: 2px 7px; border-radius: 999px; }
 .legend-days { margin-left: auto; white-space: nowrap; font-size: 0.85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.phase-progress { margin: 10px auto 0; max-width: 34ch; font-size: 0.9rem; }
+.phase-progress { margin: 8px 0 0; font-size: 0.88rem; }
 .phase-progress p { margin: 0 0 6px; }
 .phase-progress strong { white-space: nowrap; }
 .pbar { display: block; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.55); overflow: hidden; }

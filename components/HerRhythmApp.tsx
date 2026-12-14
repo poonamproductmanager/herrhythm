@@ -360,7 +360,9 @@ function Today({ data, onSettings, onLogNew }: { data: AppData; onSettings: () =
       )}
 
       <section className="hero">
-        <Weather phase={phase} size={150} />
+        <div className="hero-row">
+        <Weather phase={phase} size={118} />
+        <div className="hero-text">
         {!isPreview ? (
           <p className="daynum">
             Day <strong>{status.cycleDay}</strong> <span>of {status.cycleLength}</span>
@@ -374,10 +376,12 @@ function Today({ data, onSettings, onLogNew }: { data: AppData; onSettings: () =
         <p className="weather-label">
           {c.weather} &middot; {c.season}
         </p>
+        </div>
+        </div>
         {!isPreview && (
           <div className="phase-progress">
             <p>
-              Day {dayInPhase} of {phaseLen} in {c.name.toLowerCase()} &middot;{" "}
+              Day {dayInPhase} of {phaseLen} in this phase &middot;{" "}
               <strong>
                 {nextName} in {daysToNext} {daysToNext === 1 ? "day" : "days"}
               </strong>
