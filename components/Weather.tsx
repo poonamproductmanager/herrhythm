@@ -108,8 +108,8 @@ export default function Weather({ phase, size = 200 }: { phase: PhaseId; size?: 
     case "earlyLuteal":
       art = (
         <>
-          <Sun cx={128} cy={74} r={28} color="#F2994A" rays={false} />
-          <circle cx={128} cy={74} r={42} fill="#F2994A" opacity={0.18} className="glow" />
+          <Sun cx={128} cy={74} r={28} color="#FFD23F" rays={false} />
+          <circle cx={128} cy={74} r={42} fill="#FFD23F" opacity={0.25} className="glow" />
           <line x1="20" y1="112" x2="180" y2="112" stroke="#B5683A" strokeWidth={3} strokeLinecap="round" opacity={0.4} />
           <Cloud x={30} y={70} s={0.7} fill="#FFF3E6" opacity={0.9} />
         </>

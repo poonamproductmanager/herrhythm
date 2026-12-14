@@ -14,12 +14,12 @@
 }
 
 /* One sky per subphase */
-[data-phase="menstrual"] { --sky-a: #5b5689; --sky-b: #b7aed4; --accent: #6b5ea8; }
-[data-phase="earlyFollicular"] { --sky-a: #f9c9ad; --sky-b: #fdeee2; --accent: #d0704f; }
-[data-phase="lateFollicular"] { --sky-a: #a9d8f2; --sky-b: #eaf6fc; --accent: #2f86b8; }
-[data-phase="ovulation"] { --sky-a: #ffd45c; --sky-b: #fff5d6; --accent: #c98a00; }
-[data-phase="earlyLuteal"] { --sky-a: #f0b680; --sky-b: #fbe8d6; --accent: #b8622c; }
-[data-phase="lateLuteal"] { --sky-a: #9aa2b4; --sky-b: #e3e6ee; --accent: #5d6a86; }
+[data-phase="menstrual"] { --sky-a: #8e1b2c; --sky-b: #e07a84; --accent: #a3172b; }
+[data-phase="earlyFollicular"] { --sky-a: #a6e88a; --sky-b: #e9fae0; --accent: #2b9a38; }
+[data-phase="lateFollicular"] { --sky-a: #3fcf92; --sky-b: #d9f7e9; --accent: #08875a; }
+[data-phase="ovulation"] { --sky-a: #ffc61a; --sky-b: #fff2c2; --accent: #a87200; }
+[data-phase="earlyLuteal"] { --sky-a: #ff8a1f; --sky-b: #ffe2c6; --accent: #d25400; }
+[data-phase="lateLuteal"] { --sky-a: #5e2a6e; --sky-b: #c9a2d3; --accent: #6d2f80; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -51,7 +51,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .wordmark.small { font-size: 1.15rem; }
 
 .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-[data-phase="menstrual"] .topbar, [data-phase="menstrual"] .hero { color: #fff; }
+[data-phase="menstrual"] .topbar, [data-phase="menstrual"] .hero,
+[data-phase="lateLuteal"] .topbar, [data-phase="lateLuteal"] .hero { color: #fff; }
 
 .icon-btn {
   background: rgba(255, 255, 255, 0.35);
@@ -131,14 +132,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Cycle strip */
 .strip-wrap { margin-top: 6px; }
 .strip { position: relative; display: flex; gap: 3px; height: 34px; }
-.seg { border: 0; border-radius: 8px; padding: 0; min-width: 6px; opacity: 0.55; transition: opacity 0.2s, transform 0.2s; }
+.seg { border: 0; border-radius: 8px; padding: 0; min-width: 6px; opacity: 0.8; transition: opacity 0.2s, transform 0.2s; }
 .seg.on { opacity: 1; transform: scaleY(1.12); }
-.seg[data-phase="menstrual"] { background: #7a6fb0; }
-.seg[data-phase="earlyFollicular"] { background: #f4a77f; }
-.seg[data-phase="lateFollicular"] { background: #7cc2e8; }
-.seg[data-phase="ovulation"] { background: #ffc531; }
-.seg[data-phase="earlyLuteal"] { background: #e89a5c; }
-.seg[data-phase="lateLuteal"] { background: #9aa2b4; }
+.seg[data-phase="menstrual"] { background: #b3192e; }
+.seg[data-phase="earlyFollicular"] { background: #5cc84a; }
+.seg[data-phase="lateFollicular"] { background: #10b26c; }
+.seg[data-phase="ovulation"] { background: #ffbf00; }
+.seg[data-phase="earlyLuteal"] { background: #ff7a00; }
+.seg[data-phase="lateLuteal"] { background: #7b3590; }
 .marker { position: absolute; top: -7px; bottom: -7px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--ink); pointer-events: none; }
 .marker::after { content: "today"; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; }
 .strip-labels { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--ink-soft); margin-top: 8px; }
@@ -151,12 +152,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .legend-row.on { background: color-mix(in srgb, var(--accent) 12%, white); }
 .legend-row:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
 .swatch { width: 14px; height: 14px; border-radius: 4px; flex: none; }
-.swatch[data-phase="menstrual"] { background: #7a6fb0; }
-.swatch[data-phase="earlyFollicular"] { background: #f4a77f; }
-.swatch[data-phase="lateFollicular"] { background: #7cc2e8; }
-.swatch[data-phase="ovulation"] { background: #ffc531; }
-.swatch[data-phase="earlyLuteal"] { background: #e89a5c; }
-.swatch[data-phase="lateLuteal"] { background: #9aa2b4; }
+.swatch[data-phase="menstrual"] { background: #b3192e; }
+.swatch[data-phase="earlyFollicular"] { background: #5cc84a; }
+.swatch[data-phase="lateFollicular"] { background: #10b26c; }
+.swatch[data-phase="ovulation"] { background: #ffbf00; }
+.swatch[data-phase="earlyLuteal"] { background: #ff7a00; }
+.swatch[data-phase="lateLuteal"] { background: #7b3590; }
 .legend-name { font-weight: 600; font-size: 0.92rem; white-space: nowrap; }
 .here { white-space: nowrap; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; background: var(--accent); color: #fff; padding: 2px 7px; border-radius: 999px; }
 .legend-days { margin-left: auto; white-space: nowrap; font-size: 0.85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
